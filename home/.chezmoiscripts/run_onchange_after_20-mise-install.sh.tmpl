@@ -1,0 +1,20 @@
+{{- if not .codespaces -}}
+#!/bin/bash
+# ~/.config/mise/config.toml が変わったら、ランタイムを入れ直す。
+# (ハッシュ: {{ include "dot_config/mise/config.toml" | sha256sum }})
+# Codespaces はイメージ側にランタイムがあるのでスキップする。
+set -euo pipefail
+
+if ! command -v mise >/dev/null 2>&1; then
+{{- if eq .chezmoi.os "darwin" }}
+  echo "[mise] 未インストールです。先に brew install mise(または brew bundle)を実行してください" >&2
+  exit 0
+{{- else }}
+  echo "[mise] インストールします"
+  curl -fsSL https://mise.run | sh
+  export PATH="$HOME/.local/bin:$PATH"
+{{- end }}
+fi
+
+mise install
+{{ end -}}

@@ -1,0 +1,12 @@
+# Claude Code のユーザー単位(全プロジェクト共通)の MCP サーバー。
+# ここに書いて chezmoi apply すると `claude mcp add-json --scope user` で登録される。
+# 秘密情報(API キー等)は書かないこと。このリポジトリは公開。
+mcp:
+  servers: []
+  # 例:
+  # servers:
+  #   - name: context7
+  #     config:
+  #       type: stdio
+  #       command: npx
+  #       args: ["-y", "@upstash/context7-mcp"]

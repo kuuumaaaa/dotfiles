@@ -1,0 +1,56 @@
+# ==========================================================
+# chezmoi に管理させないもの
+# 秘密情報・認証情報・ツールの状態ファイルを誤って add しないための防波堤。
+# (~/.config/chezmoi/chezmoi.toml の add.secrets = "error" と二重で防ぐ)
+# ==========================================================
+
+# --- Claude Code ---
+# ~/.claude.json は MCP 設定と履歴・状態が同居しているので丸ごと管理しない
+# (MCP は .chezmoidata/mcp.yaml で管理する)
+.claude.json
+.claude/.credentials.json
+.claude/settings.local.json
+.claude/history.jsonl
+.claude/projects
+.claude/projects/**
+.claude/todos
+.claude/todos/**
+.claude/shell-snapshots
+.claude/shell-snapshots/**
+.claude/statsig
+.claude/statsig/**
+.claude/ide
+.claude/ide/**
+
+# --- Gemini CLI ---
+.gemini/oauth_creds.json
+.gemini/google_accounts.json
+.gemini/installation_id
+.gemini/tmp
+.gemini/tmp/**
+
+# --- 認証情報まわり ---
+.config/gh/hosts.yml
+.ssh/id_*
+.ssh/*.pem
+.ssh/known_hosts*
+.aws/credentials
+.npmrc
+.terraform.d
+.terraform.d/**
+.serverless
+.serverless/**
+credential
+credential/**
+
+# --- シェルの履歴 ---
+.zsh_history
+.zsh_sessions
+.zsh_sessions/**
+
+{{- if ne .chezmoi.os "darwin" }}
+
+# --- macOS 以外では配らないもの ---
+Library
+Library/**
+{{- end }}
