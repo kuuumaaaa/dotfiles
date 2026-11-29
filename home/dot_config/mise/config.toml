@@ -1,0 +1,12 @@
+# どのディレクトリでも使うランタイムの既定バージョン。
+# プロジェクトごとのバージョンは、各リポジトリの mise.toml に書く。
+# 変更して chezmoi apply すると mise install が自動で走る。
+[tools]
+node = "lts"
+python = "3.13"
+bun = "latest" # Claude のプラグインなどが使う
+
+[settings]
+# 既存プロジェクトの .nvmrc / .node-version / .python-version も読む
+# (nodebrew・pyenv からの移行用)
+idiomatic_version_file_enable_tools = ["node", "python"]

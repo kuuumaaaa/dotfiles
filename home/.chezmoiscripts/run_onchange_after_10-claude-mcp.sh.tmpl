@@ -1,0 +1,17 @@
+{{- if .mcp.servers -}}
+#!/bin/bash
+# Claude Code のユーザー単位 MCP サーバーを .chezmoidata/mcp.yaml の内容で登録する。
+# mcp.yaml が変わったときだけ実行される(ハッシュ: {{ .mcp | toJson | sha256sum }})
+# 注意: mcp.yaml から消したサーバーは自動では消えない(claude mcp remove --scope user <name>)
+set -euo pipefail
+
+if ! command -v claude >/dev/null 2>&1; then
+  echo "[mcp] claude コマンドが見つからないのでスキップ" >&2
+  exit 0
+fi
+{{ range .mcp.servers }}
+claude mcp remove --scope user {{ .name | quote }} >/dev/null 2>&1 || true
+claude mcp add-json --scope user {{ .name | quote }} {{ .config | toJson | squote }}
+echo "[mcp] {{ .name }} を登録しました"
+{{- end }}
+{{ end -}}

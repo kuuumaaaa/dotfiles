@@ -1,0 +1,8 @@
+# 念のための防波堤: 秘密情報っぽいファイルはコミットしない
+*.pem
+*.key
+.env
+.env.*
+*credentials*
+*.boltdb
+.DS_Store

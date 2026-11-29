@@ -1,0 +1,38 @@
+{{- /*
+  chezmoi init のときに評価され、~/.config/chezmoi/chezmoi.toml になる。
+  対話できる環境(自分の Mac など)では質問し、Codespaces などの非対話環境では既定値を使う。
+  一度答えた値は覚えているので、再度 init しても聞き直さない(*Once 系の関数)。
+*/ -}}
+{{- $interactive := stdinIsATTY -}}
+{{- $codespaces := env "CODESPACES" | not | not -}}
+
+{{- $name := "" -}}
+{{- $email := "" -}}
+{{- $isWork := false -}}
+{{- $autoPush := false -}}
+{{- if $interactive -}}
+{{-   $name = promptStringOnce . "name" "Git に使う名前" -}}
+{{-   $email = promptStringOnce . "email" "Git に使うメールアドレス(公開リポジトリなら GitHub の noreply アドレス推奨)" -}}
+{{-   $isWork = promptBoolOnce . "isWork" "会社のマシンですか" false -}}
+{{-   $autoPush = promptBoolOnce . "autoPush" "変更を自動で GitHub に push しますか(リポジトリを非公開にした場合のみ推奨)" false -}}
+{{- end }}
+
+[data]
+    name = {{ $name | quote }}
+    email = {{ $email | quote }}
+    isWork = {{ $isWork }}
+    autoPush = {{ $autoPush }}
+    headless = {{ not $interactive }}
+    codespaces = {{ $codespaces }}
+
+[add]
+    # 秘密情報(API キーやトークン)らしきものを見つけたら add を中止する
+    secrets = "error"
+{{- if $interactive }}
+
+[git]
+    # chezmoi add / re-add / edit のたびに自動でコミットする
+    autoCommit = true
+    # true にすると push まで自動。公開リポジトリのうちは false 推奨
+    autoPush = {{ $autoPush }}
+{{- end }}
