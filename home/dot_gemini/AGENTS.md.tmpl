@@ -1,0 +1,7 @@
+{{- /*
+  Gemini CLI と Antigravity の両方が読む全体ルール。
+  Antigravity は ~/.gemini/AGENTS.md と ~/.gemini/GEMINI.md の両方を読むので、
+  同じ内容を二重に読ませないよう GEMINI.md は作らない。
+  Gemini CLI は ~/.gemini/settings.json の context.fileName で AGENTS.md を読むようにしている。
+*/ -}}
+{{ template "AGENTS.md" . }}

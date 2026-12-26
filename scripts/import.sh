@@ -30,16 +30,15 @@ targets=(
   "$HOME/.vimrc"
   # Claude Code
   "$HOME/.claude/settings.json"
-  "$HOME/.claude/CLAUDE.md"
   "$HOME/.claude/agents"
   "$HOME/.claude/commands"
   "$HOME/.claude/skills"
-  # Gemini CLI
-  "$HOME/.gemini/settings.json"
-  "$HOME/.gemini/GEMINI.md"
 )
 
 # 次のものは意図的に入れていない:
+#   ~/.claude/CLAUDE.md、~/.gemini/GEMINI.md … 共通ルール(home/.chezmoitemplates/AGENTS.md)から生成する。
+#                                           中身は手でテンプレートへ移す(初回 apply 前に .bak へ自動退避される)
+#   ~/.gemini/settings.json              … modify_settings.json で context.fileName だけを書き換える
 #   ~/.ssh/config                       … ホスト名やユーザー名が見える。リポジトリを非公開にしたら検討
 #   ~/.claude-code-router/config.json   … API キーが入りやすい。キーを 1Password などに移してからテンプレート化
 
