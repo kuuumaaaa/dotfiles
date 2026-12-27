@@ -32,6 +32,7 @@
 | 設定を編集してホームに反映 | `chezmoi edit --apply <path>`、またはソースを編集して `chezmoi apply` |
 | 他のマシンの変更を反映 | `chezmoi update` |
 | MCP サーバーを追加 | `home/.chezmoidata/mcp.yaml` に追記 → `chezmoi apply` |
+| Claude Code のプラグインを追加 | `home/.chezmoidata/claude-plugins.yaml` に追記 → `chezmoi apply` |
 | ランタイムを追加・変更 | `home/dot_config/mise/config.toml` を編集 → `chezmoi apply`(mise install が走る) |
 | Mac のアプリを追加 | `Brewfile` に追記 → `brew bundle --file=~/.local/share/chezmoi/Brewfile` |
 | push | `chezmoi git -- push` |
@@ -41,6 +42,7 @@
 - `re-add` はテンプレート(`.tmpl`)には効かない。テンプレート化したファイルはソース側を直接編集する。
 - `~/.claude.json` は状態や履歴と同居しているので丸ごと管理しない。MCP は `mcp.yaml` 経由で登録する。
 - `mcp.yaml` から消したサーバーは自動では消えない。`claude mcp remove --scope user <name>` で消す。
+- `claude-plugins.yaml` から消したプラグインも自動では消えない。`claude plugin uninstall <name>` で消す。更新は `claude plugin update <name>@<marketplace>`。
 - マシンによって中身を変えたいファイルは、`chezmoi chattr +template <path>` でテンプレートにしてから `{{ if .isWork }}` や `{{ if eq .chezmoi.os "darwin" }}` で出し分ける。
 
 ## 残タスク(持ち主と相談しながら進める)

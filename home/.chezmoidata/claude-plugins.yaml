@@ -1,0 +1,9 @@
+# Claude Code のユーザー単位(全プロジェクト共通)のプラグイン。
+# ここに書いて chezmoi apply すると `claude plugin install --scope user` で入る。
+claudePlugins:
+  # マーケットプレイス(プラグインの配布元)の GitHub リポジトリ
+  marketplaces:
+    - cursor/plugins
+  # <プラグイン名>@<マーケットプレイス名>
+  plugins:
+    - pstack@cursor-plugins # poteto 氏のスキル集 https://github.com/cursor/plugins/tree/main/pstack
