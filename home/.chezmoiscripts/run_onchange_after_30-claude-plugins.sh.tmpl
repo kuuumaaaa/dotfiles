@@ -1,0 +1,19 @@
+{{- if .claudePlugins.plugins -}}
+#!/bin/bash
+# Claude Code のユーザー単位プラグインを .chezmoidata/claude-plugins.yaml の内容で入れる。
+# claude-plugins.yaml が変わったときと、claude コマンドが後から入ったときに実行される
+# (ハッシュ: {{ .claudePlugins | toJson | sha256sum }}、claude: {{ if lookPath "claude" }}あり{{ else }}なし{{ end }})
+# 注意: claude-plugins.yaml から消したプラグインは自動では消えない(claude plugin uninstall <name>)
+set -euo pipefail
+
+if ! command -v claude >/dev/null 2>&1; then
+  echo "[plugins] claude コマンドが見つからないのでスキップ" >&2
+  exit 0
+fi
+{{ range .claudePlugins.marketplaces }}
+claude plugin marketplace add {{ . | quote }}
+{{- end }}
+{{ range .claudePlugins.plugins }}
+claude plugin install --scope user {{ . | quote }}
+{{- end }}
+{{ end -}}

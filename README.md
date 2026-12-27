@@ -11,6 +11,7 @@ Mac(と必要ならリモート環境)の設定を [chezmoi](https://www.chezmoi
 | 言語ランタイム(Node, Python, Bun など) | mise | `home/dot_config/mise/config.toml` |
 | Mac のアプリ・CLI | Homebrew | `Brewfile` |
 | Claude Code の MCP サーバー | chezmoi のデータ + スクリプト | `home/.chezmoidata/mcp.yaml` |
+| Claude Code のプラグイン(pstack など) | chezmoi のデータ + スクリプト | `home/.chezmoidata/claude-plugins.yaml` |
 
 ## 構成
 
@@ -20,8 +21,8 @@ Mac(と必要ならリモート環境)の設定を [chezmoi](https://www.chezmoi
 ├── home/                 # ← ここがホームディレクトリに配られる
 │   ├── .chezmoi.toml.tmpl    # init 時の質問とマシンごとの設定
 │   ├── .chezmoiignore        # 管理しないもの(秘密情報など)
-│   ├── .chezmoidata/         # テンプレートから使うデータ(MCP 定義)
-│   ├── .chezmoiscripts/      # apply 時に走るスクリプト(MCP 登録、mise install)
+│   ├── .chezmoidata/         # テンプレートから使うデータ(MCP とプラグインの定義)
+│   ├── .chezmoiscripts/      # apply 時に走るスクリプト(MCP 登録、mise install、プラグイン導入)
 │   └── dot_config/mise/      # mise の設定
 ├── install.sh            # リモート環境・Codespaces 用
 ├── scripts/import.sh     # Mac の既存設定の初回取り込み
