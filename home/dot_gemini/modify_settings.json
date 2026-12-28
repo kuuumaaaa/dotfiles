@@ -1,0 +1,11 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  ~/.gemini/settings.json は認証方式などの状態も入るので丸ごとは管理しない。
+  ここでは context.fileName だけを書き換え、ほかの設定はそのまま残す。
+  (AGENTS.md を優先して読み、プロジェクトに GEMINI.md があればそれも読む)
+*/ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{ $settings | setValueAtPath "context.fileName" (list "AGENTS.md" "GEMINI.md") | toPrettyJson }}

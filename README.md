@@ -11,6 +11,7 @@ Mac(と必要ならリモート環境)の設定を [chezmoi](https://www.chezmoi
 | 言語ランタイム(Node, Python, Bun など) | mise | `home/dot_config/mise/config.toml` |
 | Mac のアプリ・CLI | Homebrew | `Brewfile` |
 | Claude Code の MCP サーバー | chezmoi のデータ + スクリプト | `home/.chezmoidata/mcp.yaml` |
+| AI エージェント共通のルールとスキル | chezmoi のテンプレート | `home/.chezmoitemplates/` |
 
 ## 構成
 
@@ -64,6 +65,32 @@ chezmoi apply
 | 他のマシンでの変更を反映する | `chezmoi update` |
 | push する | `chezmoi git -- push` |
 
+## AI エージェント共通のルールとスキル
+
+Claude Code・Gemini CLI・Antigravity・OpenCode に、同じルールとスキルを1か所から配る。
+
+| 元(ここだけ編集する) | 配られる先 |
+|---|---|
+| `home/.chezmoitemplates/AGENTS.md` | `~/.claude/CLAUDE.md`(+ Claude だけのルール)、`~/.gemini/AGENTS.md`(Gemini CLI・Antigravity)、`~/.config/opencode/AGENTS.md` |
+| `home/.chezmoitemplates/skills/<名前>/SKILL.md` | `~/.claude/skills/<名前>/`(Claude Code・OpenCode)、`~/.agents/skills/<名前>/`(Gemini CLI・Antigravity・OpenCode) |
+
+- `~/.gemini/settings.json` は丸ごと管理せず、`context.fileName` だけを `modify_settings.json` で書き換える(Gemini CLI に AGENTS.md を読ませるため)。
+- `~/.gemini/GEMINI.md` は作らない。Antigravity は `~/.gemini/AGENTS.md` と `GEMINI.md` の両方を読むので、二重になるのを避ける。
+- Claude Code の設定はシンボリックリンクにしない方針なので、スキルはリンクではなく2か所にコピーで配る。
+- スキルを足すときは、`home/.chezmoitemplates/skills/<名前>/SKILL.md` を作り、`home/dot_claude/skills/<名前>/SKILL.md.tmpl` と `home/dot_agents/skills/<名前>/SKILL.md.tmpl` に `{{ template "skills/<名前>/SKILL.md" . }}` の1行を置く。スキルの中に `{{` を書くとテンプレートとして解釈されるので注意。
+
+### はじめて apply する前に
+
+chezmoi は管理していない既存ファイルを確認なしで上書きする。初回だけ `run_once_before_05-backup-agent-rules.sh` が `~/.claude/CLAUDE.md` などを `*.bak-日時` に退避する。
+
+1. `chezmoi diff` で何が変わるかを見る。
+2. `chezmoi apply` する。
+3. 退避された `.bak` の中身のうち残したいものを、`home/.chezmoitemplates/AGENTS.md`(共通)か `home/dot_claude/CLAUDE.md.tmpl`(Claude だけ)に移す。
+4. 中身を移したら `~/.gemini/GEMINI.md` を消す(残すと Antigravity が古いルールも読む)。
+5. 各ツールで「今読んでいるルールを要約して」と聞き、共通ルールが効いているか確かめる。
+
+`scripts/import.sh` で `~/.claude/skills` を取り込むとき「would remove template attribute, continue?」と聞かれたら `n` と答える(テンプレートから配っているスキルなので)。
+
 ## リモート環境・Codespaces
 
 - **Linux サーバーなど**: `sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply kuuumaaaa`
@@ -82,4 +109,4 @@ chezmoi apply
 - [ ] `.zshrc` に残っている Fig の行を削除する(Fig はサービス終了済み)
 - [ ] nodebrew / pyenv から mise へ移行する(`.zshrc` の PATH 設定を消し、`eval "$(mise activate zsh)"` を追加)
 - [ ] `.gitconfig` のメールアドレスを、会社マシンかどうか(`isWork`)で出し分ける
-- [ ] `CLAUDE.md` / `GEMINI.md` の共通部分を `home/.chezmoitemplates/` にまとめる
+- [x] `CLAUDE.md` / `GEMINI.md` の共通部分を `home/.chezmoitemplates/` にまとめる(GEMINI.md は AGENTS.md に置き換え)
